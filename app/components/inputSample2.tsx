@@ -1,0 +1,67 @@
+import React, { useRef, useState } from "react";
+
+export default function InputSample2(){
+    
+    /* 기본 초기 값에서 타입을 확인할 수 있다면 (구조를 확인할 수 있다면...)
+    추론 타입을 사용할 수 있음.
+    타입을 꼭 명시해야하는 경우
+    1. 초기값 null인 경우 (상태를 확인할 수 없는 경우)
+    ex ) const [inputs, setInputs] = useState<inputsType | null>(null)
+    2. 빈 배열인 경우 (배열안의 구조를 확인할 수 없는 경우) 
+    3. 복잡한 객체인 경우 */
+    const [inputs, setInputs] = useState({
+        id: "",
+        nick: "",
+    });
+
+    const {id, nick} = inputs;
+
+    const onChange = (e:React.ChangeEvent<HTMLInputElement>)=>{
+        const {name, value} = e.target;
+        
+        setInputs({
+            ...inputs,
+            [name]:value
+        });
+    }
+    
+    const onReset = () => {
+        setInputs({
+            id: "",
+            nick: "",
+        })
+        // ? (optional chaining) : 해당 객체가 없을 때 에러 없이 안전하게 접근 할 수 있음.
+        idInput.current?.focus;
+    }
+
+    const idInput = useRef<HTMLInputElement | null>(null);
+
+    return(
+        <div className="m-5">
+            <input className="border border-gray-300 p-2 mb-2"
+            type="text" 
+            name="id" 
+            placeholder="ID..."
+            value={id} 
+            onChange={onChange}
+            ref={idInput}
+            />
+
+            <input className="border border-gray-300 p-2"
+            type="text" 
+            name="nick" 
+            placeholder="NICKNAME..."
+            value={nick} 
+            onChange={onChange}
+            ref={idInput}
+            />
+
+            <button className="px-4 py-2 ml-3 bg-blue-500 text-white hover:bg-blue-700"
+            onClick={onReset}>
+                reset
+            </button>
+            
+            <div className="mt-4">ID : {id} / NICKNAME : {nick} </div>
+        </div>
+    )
+}
